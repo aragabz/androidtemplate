@@ -2,7 +2,6 @@ package com.aragabz.androidtemplate.core.ui.text
 
 import com.aragabz.androidtemplate.core.common.result.AppError
 import com.aragabz.androidtemplate.core.common.result.AppResult
-import com.aragabz.androidtemplate.core.common.result.AuthErrorReason
 import com.aragabz.androidtemplate.core.ui.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -68,20 +67,6 @@ class ErrorUiTextTest {
         val resource = uiText as UiText.StringResource
         assertEquals(R.string.error_validation_field, resource.resId)
         assertEquals("email", resource.args[0])
-    }
-
-    @Test
-    fun `toUiText maps auth error with invalid credentials reason`() {
-        val throwable = AppError.AuthError(
-            "Invalid credentials",
-            AuthErrorReason.INVALID_CREDENTIALS,
-        )
-
-        val uiText = throwable.toUiText()
-
-        assertTrue(uiText is UiText.StringResource)
-        val resource = uiText as UiText.StringResource
-        assertEquals(R.string.error_auth_invalid_credentials, resource.resId)
     }
 
     @Test

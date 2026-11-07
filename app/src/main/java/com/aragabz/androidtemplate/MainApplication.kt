@@ -1,6 +1,7 @@
 package com.aragabz.androidtemplate
 
 import android.app.Application
+import android.os.StrictMode
 import android.os.SystemClock
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
@@ -45,6 +46,7 @@ class MainApplication :
 
     override fun onCreate() {
         super.onCreate()
+        if (BuildConfig.DEBUG) enableStrictMode()
         // Debug logs go to logcat; release warnings and errors go to the crash reporter.
         Timber.plant(if (BuildConfig.DEBUG) Timber.DebugTree() else CrashReportingTree(crashReporter))
 
@@ -68,6 +70,24 @@ class MainApplication :
                         "startup_ms" to startupDuration.toString(),
                     ),
             ),
+        )
+    }
+
+    /** Logs disk/network access on the main thread and leaked resources (logcat tag StrictMode). */
+    private fun enableStrictMode() {
+        StrictMode.setThreadPolicy(
+            StrictMode.ThreadPolicy
+                .Builder()
+                .detectAll()
+                .penaltyLog()
+                .build(),
+        )
+        StrictMode.setVmPolicy(
+            StrictMode.VmPolicy
+                .Builder()
+                .detectAll()
+                .penaltyLog()
+                .build(),
         )
     }
 }

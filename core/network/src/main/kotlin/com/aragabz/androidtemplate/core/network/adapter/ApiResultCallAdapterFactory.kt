@@ -2,7 +2,6 @@ package com.aragabz.androidtemplate.core.network.adapter
 
 import com.aragabz.androidtemplate.core.common.result.AppError
 import com.aragabz.androidtemplate.core.common.result.AppResult
-import com.aragabz.androidtemplate.core.network.session.SessionManager
 import okhttp3.Request
 import okio.Timeout
 import retrofit2.Call
@@ -16,11 +15,9 @@ import java.lang.reflect.Type
 
 /**
  * CallAdapter.Factory that wraps Retrofit responses in AppResult.
- * Automatically handles HTTP errors, network errors, and 401 unauthorized responses.
+ * Maps HTTP errors and network failures to [AppError].
  */
-class ApiResultCallAdapterFactory(
-    private val sessionManager: SessionManager,
-) : CallAdapter.Factory() {
+class ApiResultCallAdapterFactory : CallAdapter.Factory() {
     override fun get(
         returnType: Type,
         annotations: Array<out Annotation>,
@@ -36,7 +33,7 @@ class ApiResultCallAdapterFactory(
             val bodyType = getParameterUpperBound(0, upperBound)
             // Retrofit hands a body-less success (204/205) over as null; for Unit endpoints that is still a success.
             val emptyBody: Any? = if (bodyType == Unit::class.java) Unit else null
-            ApiResultCallAdapter(bodyType, sessionManager, emptyBody)
+            ApiResultCallAdapter(bodyType, emptyBody)
         } else {
             null
         }
@@ -45,17 +42,15 @@ class ApiResultCallAdapterFactory(
 
 private class ApiResultCallAdapter<T>(
     private val successType: Type,
-    private val sessionManager: SessionManager,
     private val emptyBody: T?,
 ) : CallAdapter<T, Call<AppResult<T>>> {
     override fun responseType(): Type = successType
 
-    override fun adapt(call: Call<T>): Call<AppResult<T>> = AppResultCall(call, sessionManager, emptyBody)
+    override fun adapt(call: Call<T>): Call<AppResult<T>> = AppResultCall(call, emptyBody)
 }
 
 private class AppResultCall<T>(
     private val delegate: Call<T>,
-    private val sessionManager: SessionManager,
     private val emptyBody: T?,
 ) : Call<AppResult<T>> {
     override fun enqueue(callback: Callback<AppResult<T>>) {
@@ -77,13 +72,6 @@ private class AppResultCall<T>(
                             }
                         } else {
                             val code = response.code()
-
-                            // Handle 401 Unauthorized - notify SessionManager
-                            // Actual handling (logout, navigation) happens in lifecycle-scoped collectors
-                            if (code == HTTP_UNAUTHORIZED) {
-                                sessionManager.notifyUnauthorized()
-                            }
-
                             AppResult.Error(
                                 AppError.HttpError(
                                     code = code,
@@ -123,9 +111,5 @@ private class AppResultCall<T>(
 
     override fun timeout(): Timeout = delegate.timeout()
 
-    override fun clone(): Call<AppResult<T>> = AppResultCall(delegate.clone(), sessionManager, emptyBody)
-
-    companion object {
-        private const val HTTP_UNAUTHORIZED = 401
-    }
+    override fun clone(): Call<AppResult<T>> = AppResultCall(delegate.clone(), emptyBody)
 }

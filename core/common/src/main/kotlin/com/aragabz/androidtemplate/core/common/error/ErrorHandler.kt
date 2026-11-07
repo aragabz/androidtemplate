@@ -79,15 +79,6 @@ fun validationError(
 ): AppError.ValidationError = AppError.ValidationError(message, field)
 
 /**
- * Creates an authentication error with specific reason.
- */
-fun authError(
-    message: String,
-    reason: com.aragabz.androidtemplate.core.common.result.AuthErrorReason =
-        com.aragabz.androidtemplate.core.common.result.AuthErrorReason.UNKNOWN,
-): AppError.AuthError = AppError.AuthError(message, reason)
-
-/**
  * Creates a database error with operation context.
  */
 fun databaseError(

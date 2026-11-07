@@ -1,5 +1,6 @@
 package com.aragabz.androidtemplate.core.crash
 
+import android.annotation.SuppressLint
 import com.aragabz.androidtemplate.core.common.result.ErrorRecord
 import com.aragabz.androidtemplate.core.common.result.ErrorSeverity
 import timber.log.Timber
@@ -37,6 +38,8 @@ class TimberCrashReporter
             log.d("CrashReport UserID: $userId")
         }
 
+        // The message is built below and never empty; lint can't see through buildString.
+        @SuppressLint("TimberExceptionLogging")
         override fun logStructuredError(
             record: ErrorRecord,
             throwable: Throwable?,

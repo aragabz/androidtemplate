@@ -13,18 +13,11 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class UserPreferencesRepositoryImplAndroidTest {
     private lateinit var repository: UserPreferencesRepositoryImpl
-    private lateinit var secureSessionStorage: SecureSessionStorage
 
     @Before
     fun setUp() =
         runBlocking {
-            secureSessionStorage = SecureSessionStorageImpl(ApplicationProvider.getApplicationContext())
-            repository =
-                UserPreferencesRepositoryImpl(
-                    context = ApplicationProvider.getApplicationContext(),
-                    secureSessionStorage = secureSessionStorage,
-                )
-            repository.clearSession()
+            repository = UserPreferencesRepositoryImpl(context = ApplicationProvider.getApplicationContext())
             repository.updateTheme(AppTheme.SYSTEM)
             repository.updateLanguage("en")
         }
@@ -32,17 +25,12 @@ class UserPreferencesRepositoryImplAndroidTest {
     @Test
     fun persistsUpdatedPreferences() =
         runBlocking {
-            repository.saveUserId("ragab")
-            repository.saveAuthToken("token-123")
             repository.updateTheme(AppTheme.DARK)
             repository.updateLanguage("ar")
 
             val preferences = repository.userPreferences.first()
 
-            assertEquals("ragab", preferences.userId)
-            assertEquals("token-123", preferences.authToken)
             assertEquals(AppTheme.DARK, preferences.theme)
             assertEquals("ar", preferences.language)
-            assertEquals("token-123", secureSessionStorage.getAuthToken())
         }
 }

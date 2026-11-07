@@ -8,7 +8,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 plugins {
     id("androidtemplate.android.application.compose")
     id("androidtemplate.android.hilt")
-    id("androidtemplate.android.room")
+    id("androidtemplate.android.screenshot.test")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.androidx.baselineprofile)
 }
@@ -96,10 +96,6 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
-    lint {
-        baseline = file("lint-baseline.xml")
-    }
-
     // Declares the app's languages (from its translated resources) for the per-app language setting.
     androidResources {
         generateLocaleConfig = true
@@ -113,7 +109,6 @@ dependencies {
     implementation(project(":core:common"))
     implementation(project(":core:analytics"))
     implementation(project(":core:network"))
-    implementation(project(":core:database"))
     implementation(project(":core:datastore"))
     implementation(project(":core:sync"))
     implementation(project(":core:crash"))
@@ -126,13 +121,6 @@ dependencies {
 
     // Feature modules
     implementation(project(":feature:home"))
-    implementation(project(":feature:todos:ui"))
-    implementation(project(":feature:todos:data"))
-    implementation(project(":feature:auth:ui"))
-    implementation(project(":feature:auth:domain"))
-    implementation(project(":feature:auth:data"))
-    implementation(project(":feature:profile:ui"))
-    implementation(project(":feature:profile:data"))
     implementation(project(":feature:settings:ui"))
     implementation(project(":feature:settings:data"))
 
@@ -152,8 +140,9 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.room.testing)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    // Leak detection in debug builds only; it installs itself, no code needed.
+    debugImplementation(libs.leakcanary.android)
 }
 
 tasks.register("verifyDebugCoverage") {

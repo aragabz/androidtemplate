@@ -1,5 +1,6 @@
 package com.aragabz.androidtemplate.core.designsystem.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,6 +10,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -56,6 +58,7 @@ fun AppButton(
                 modifier = accessibilityModifier,
                 enabled = enabled && !isLoading,
                 contentPadding = contentPadding,
+                shape = MaterialTheme.shapes.small,
             ) {
                 ButtonContent(text, isLoading, leadingIcon)
             }
@@ -64,7 +67,19 @@ fun AppButton(
                 onClick = onClick,
                 modifier = accessibilityModifier,
                 enabled = enabled && !isLoading,
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                border =
+                    BorderStroke(
+                        width = 1.dp,
+                        color =
+                            if (enabled && !isLoading) {
+                                MaterialTheme.colorScheme.outline
+                            } else {
+                                MaterialTheme.colorScheme.outlineVariant
+                            },
+                    ),
                 contentPadding = contentPadding,
+                shape = MaterialTheme.shapes.small,
             ) {
                 ButtonContent(text, isLoading, leadingIcon)
             }
@@ -74,6 +89,7 @@ fun AppButton(
                 modifier = accessibilityModifier,
                 enabled = enabled && !isLoading,
                 contentPadding = contentPadding,
+                shape = MaterialTheme.shapes.small,
             ) {
                 ButtonContent(text, isLoading, leadingIcon)
             }
@@ -88,6 +104,7 @@ fun AppButton(
                         contentColor = MaterialTheme.colorScheme.onError,
                     ),
                 contentPadding = contentPadding,
+                shape = MaterialTheme.shapes.small,
             ) {
                 ButtonContent(text, isLoading, leadingIcon)
             }
@@ -107,7 +124,7 @@ private fun ButtonContent(
             CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
                 strokeWidth = 2.dp,
-                color = MaterialTheme.colorScheme.onPrimary,
+                color = LocalContentColor.current,
             )
             Spacer(modifier = Modifier.width(8.dp))
         } else if (leadingIcon != null) {

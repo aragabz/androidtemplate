@@ -2,7 +2,6 @@ package com.aragabz.androidtemplate.core.network.adapter
 
 import com.aragabz.androidtemplate.core.common.result.AppError
 import com.aragabz.androidtemplate.core.common.result.AppResult
-import com.aragabz.androidtemplate.core.network.session.SessionManager
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
@@ -38,7 +37,7 @@ class ApiResultCallAdapterFactoryTest {
             Retrofit
                 .Builder()
                 .baseUrl(server.url("/"))
-                .addCallAdapterFactory(ApiResultCallAdapterFactory(SessionManager()))
+                .addCallAdapterFactory(ApiResultCallAdapterFactory())
                 .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
                 .build()
                 .create(TestApi::class.java)

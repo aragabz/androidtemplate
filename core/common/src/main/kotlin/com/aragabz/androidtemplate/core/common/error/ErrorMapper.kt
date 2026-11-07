@@ -69,7 +69,6 @@ fun Throwable.toErrorRecord(): ErrorRecord =
 
         is AppError.NetworkError,
         is AppError.TimeoutError,
-        is AppError.AuthError,
         is AppError.ParsingError,
         is AppError.UnknownError,
         ->

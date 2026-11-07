@@ -2,11 +2,9 @@ package com.aragabz.androidtemplate.core.network.di
 
 import com.aragabz.androidtemplate.core.network.BuildConfig
 import com.aragabz.androidtemplate.core.network.adapter.ApiResultCallAdapterFactory
-import com.aragabz.androidtemplate.core.network.interceptor.AuthInterceptor
 import com.aragabz.androidtemplate.core.network.interceptor.CachePolicyInterceptor
 import com.aragabz.androidtemplate.core.network.interceptor.RetryInterceptor
 import com.aragabz.androidtemplate.core.network.mock.MockInterceptor
-import com.aragabz.androidtemplate.core.network.session.SessionManager
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
@@ -41,7 +39,6 @@ object NetworkModule {
     @Singleton
     fun provideOkHttpClient(
         mockInterceptor: MockInterceptor,
-        authInterceptor: AuthInterceptor,
         retryInterceptor: RetryInterceptor,
         cachePolicyInterceptor: CachePolicyInterceptor,
     ): OkHttpClient =
@@ -50,9 +47,8 @@ object NetworkModule {
             .connectTimeout(NETWORK_TIMEOUT, TimeUnit.SECONDS)
             .readTimeout(NETWORK_TIMEOUT, TimeUnit.SECONDS)
             .writeTimeout(NETWORK_TIMEOUT, TimeUnit.SECONDS)
-            // Order: mock -> auth -> retry -> cache policy -> logging
+            // Order: mock -> retry -> cache policy -> logging
             .addInterceptor(mockInterceptor)
-            .addInterceptor(authInterceptor)
             .addInterceptor(retryInterceptor)
             .addInterceptor(cachePolicyInterceptor)
             .addInterceptor(
@@ -78,7 +74,6 @@ object NetworkModule {
     fun provideRetrofit(
         okHttpClient: OkHttpClient,
         json: Json,
-        sessionManager: SessionManager,
         @BaseUrl baseUrl: String,
     ): Retrofit {
         val contentType = "application/json".toMediaType()
@@ -87,7 +82,7 @@ object NetworkModule {
             .baseUrl(baseUrl)
             .client(okHttpClient)
             .addConverterFactory(json.asConverterFactory(contentType))
-            .addCallAdapterFactory(ApiResultCallAdapterFactory(sessionManager))
+            .addCallAdapterFactory(ApiResultCallAdapterFactory())
             .build()
     }
 }

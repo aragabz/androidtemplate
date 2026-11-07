@@ -1,23 +1,143 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_view_mode_list">List View</string>
-    <string name="home_view_mode_dashboard">Dashboard View</string>
-    <string name="home_dashboard_title">Home Dashboard</string>
-    <string name="home_dashboard_subtitle">Your offline database is ready and secured locally.</string>
-    <string name="home_welcome_title">Welcome!</string>
-    <string name="home_welcome_body">Use the tabs below to manage your local todos, view or switch accounts, and configure settings.</string>
-    <string name="home_navigation_examples">Navigation Examples</string>
-    <string name="home_empty_screen">Empty Screen</string>
-    <string name="home_error_screen">Error Screen</string>
-    <string name="home_component_examples">Component Examples</string>
-    <string name="home_component_example_template">Example of %1$s component</string>
-    <string name="home_click">Click</string>
-    <string name="home_button_primary">Button Primary</string>
-    <string name="home_button_secondary">Button Secondary</string>
-    <string name="home_button_ghost">Button Ghost</string>
-    <string name="home_button_destructive">Button Destructive</string>
+    <!-- Gallery -->
+    <string name="home_title">Screens</string>
+    <string name="home_subtitle">Patterns to copy into your own features.</string>
+    <string name="home_section_layouts">Layouts</string>
+    <string name="home_section_interaction">Input &amp; overlays</string>
+    <string name="home_section_states">States</string>
+    <string name="demo_back">Back</string>
+
+    <string name="demo_onboarding_title">Onboarding</string>
+    <string name="demo_onboarding_description">Paged intro with progress and skip</string>
+    <string name="demo_dashboard_title">Dashboard</string>
+    <string name="demo_dashboard_description">Stat tiles, a chart and recent activity</string>
+    <string name="demo_list_title">Search list</string>
+    <string name="demo_list_description">Search field, filter chips and a grouped list</string>
+    <string name="demo_grid_title">Grid</string>
+    <string name="demo_grid_description">Adaptive catalog grid</string>
+    <string name="demo_detail_title">Detail</string>
+    <string name="demo_detail_description">Collapsing app bar with long-form content</string>
+    <string name="demo_tabs_title">Tabs</string>
+    <string name="demo_tabs_description">Swipeable tabs backed by a pager</string>
+    <string name="demo_chat_title">Chat</string>
+    <string name="demo_chat_description">Message thread with a composer</string>
+    <string name="demo_form_title">Form</string>
+    <string name="demo_form_description">Validated fields, choices and toggles</string>
+    <string name="demo_overlays_title">Dialogs &amp; sheets</string>
+    <string name="demo_overlays_description">Alert dialog, bottom sheet and snackbar</string>
+    <string name="demo_components_title">Components</string>
+    <string name="demo_components_description">Buttons, chips, toggles and progress</string>
+    <string name="demo_loading_title">Loading</string>
+    <string name="demo_loading_description">Full-screen progress</string>
+    <string name="demo_empty_title">Empty</string>
+    <string name="demo_empty_description">Nothing to show yet, with an action</string>
+    <string name="demo_error_title">Error</string>
+    <string name="demo_error_description">Failure with a retry</string>
+    <string name="demo_success_title">Success</string>
+    <string name="demo_success_description">Task completed</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_page1_title">Build faster</string>
+    <string name="onboarding_page1_body">Start from a modular, tested foundation instead of a blank project.</string>
+    <string name="onboarding_page2_title">Stay consistent</string>
+    <string name="onboarding_page2_body">One design system keeps every screen in the same visual language.</string>
+    <string name="onboarding_page3_title">Ship with confidence</string>
+    <string name="onboarding_page3_body">Lint, tests and CI run on every change.</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_greeting">Good morning</string>
+    <string name="dashboard_overview">Here is your week at a glance.</string>
+    <string name="dashboard_stat_tasks">Tasks done</string>
+    <string name="dashboard_stat_focus">Focus time</string>
+    <string name="dashboard_stat_streak">Day streak</string>
+    <string name="dashboard_stat_projects">Projects</string>
+    <string name="dashboard_chart_title">Activity</string>
+    <string name="dashboard_chart_description">Completed tasks per day this week, %1$d in total</string>
+    <string name="dashboard_recent">Recent</string>
+
+    <!-- Search list -->
+    <string name="list_search_hint">Search people</string>
+    <string name="list_clear_search">Clear search</string>
+    <string name="list_filter_all">All</string>
+    <string name="list_team_design">Design</string>
+    <string name="list_team_engineering">Engineering</string>
+    <string name="list_team_product">Product</string>
+    <string name="list_no_results_title">No matches</string>
+    <string name="list_no_results_subtitle">Try another name or filter.</string>
+
+    <!-- Grid -->
+    <string name="grid_favorite">Favorite</string>
+
+    <!-- Detail -->
+    <string name="detail_read_time">%1$d min read</string>
+    <string name="detail_save">Save</string>
+    <string name="detail_saved">Saved</string>
+    <string name="detail_share">Share</string>
+
+    <!-- Tabs -->
+    <string name="tabs_all">All</string>
+    <string name="tabs_unread">Unread</string>
+    <string name="tabs_archived">Archived</string>
+    <string name="tabs_empty">You\'re all caught up</string>
+
+    <!-- Chat -->
+    <string name="chat_message_hint">Message</string>
+    <string name="chat_send">Send</string>
+
+    <!-- Form -->
+    <string name="form_name">Full name</string>
+    <string name="form_name_error">Enter your name</string>
+    <string name="form_email">Email</string>
+    <string name="form_email_error">Enter a valid email address</string>
+    <string name="form_plan">Plan</string>
+    <string name="form_plan_free">Free</string>
+    <string name="form_plan_pro">Pro</string>
+    <string name="form_plan_team">Team</string>
+    <string name="form_updates">Product updates by email</string>
+    <string name="form_terms">I agree to the terms</string>
+    <string name="form_submit">Create account</string>
+    <string name="form_success">Account created</string>
+
+    <!-- Overlays -->
+    <string name="overlays_show_dialog">Show dialog</string>
+    <string name="overlays_show_sheet">Show bottom sheet</string>
+    <string name="overlays_show_snackbar">Show snackbar</string>
+    <string name="overlays_dialog_title">Discard draft?</string>
+    <string name="overlays_dialog_body">Your unsaved changes will be lost.</string>
+    <string name="overlays_dialog_confirm">Discard</string>
+    <string name="overlays_dialog_dismiss">Cancel</string>
+    <string name="overlays_sheet_title">Share to</string>
+    <string name="overlays_sheet_copy_link">Copy link</string>
+    <string name="overlays_sheet_email">Email</string>
+    <string name="overlays_sheet_messages">Messages</string>
+    <string name="overlays_snackbar_message">Draft archived</string>
+    <string name="overlays_snackbar_action">Undo</string>
+    <string name="overlays_snackbar_undone">Draft restored</string>
+
+    <!-- Components -->
+    <string name="components_buttons">Buttons</string>
+    <string name="components_chips">Chips</string>
+    <string name="components_chip_filter">Filter</string>
+    <string name="components_chip_assist">Assist</string>
+    <string name="components_chip_input">Input</string>
+    <string name="components_selection">Selection</string>
+    <string name="components_progress">Progress</string>
+    <string name="home_button_primary">Primary</string>
+    <string name="home_button_secondary">Secondary</string>
+    <string name="home_button_ghost">Ghost</string>
+    <string name="home_button_destructive">Destructive</string>
+    <string name="home_button_loading">Loading</string>
+
+    <!-- States -->
+    <string name="state_loading_message">Loading your content</string>
+    <string name="state_success_message">All done</string>
+    <string name="state_success_subtitle">Your changes were saved.</string>
     <string name="home_error_message">Something went wrong on this screen.</string>
-    <string name="home_empty_screen_message">This is an empty screen</string>
-    <string name="home_empty_screen_subtitle">You can navigate back from here</string>
-    <string name="home_empty_screen_action">Go Back</string>
+    <string name="home_empty_screen_message">Nothing here yet</string>
+    <string name="home_empty_screen_subtitle">Items you add will appear here.</string>
+    <string name="home_empty_screen_action">Go back</string>
 </resources>

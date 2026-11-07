@@ -1,7 +1,8 @@
 package com.aragabz.androidtemplate.core.ui.screens
 
 import androidx.compose.ui.test.junit4.createComposeRule
-import com.aragabz.androidtemplate.core.ui.util.captureAppScreenshot
+import com.aragabz.androidtemplate.core.screenshottesting.TestDevices
+import com.aragabz.androidtemplate.core.screenshottesting.captureAppScreenshot
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -11,7 +12,7 @@ import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [33], qualifiers = "w360dp-h640dp-xhdpi")
+@Config(sdk = [33], qualifiers = TestDevices.PHONE)
 class StateScreensScreenshotTest {
     @get:Rule
     val composeTestRule = createComposeRule()

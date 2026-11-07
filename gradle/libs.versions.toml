@@ -25,6 +25,7 @@ coroutines = "1.11.0"
 serialization = "1.11.0"
 coil = "2.7.0"
 timber = "5.0.1"
+leakcanary = "2.14"
 work = "2.11.2"
 startup = "1.2.0"
 desugarJdkLibs = "2.1.5"
@@ -110,6 +111,7 @@ coil = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
 
 # Logging
 timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }
+leakcanary-android = { group = "com.squareup.leakcanary", name = "leakcanary-android", version.ref = "leakcanary" }
 
 # WorkManager
 work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work" }

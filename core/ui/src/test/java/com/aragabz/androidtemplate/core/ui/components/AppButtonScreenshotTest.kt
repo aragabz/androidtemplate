@@ -1,11 +1,10 @@
 package com.aragabz.androidtemplate.core.ui.components
 
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.aragabz.androidtemplate.core.designsystem.components.AppButton
 import com.aragabz.androidtemplate.core.designsystem.components.AppButtonVariant
-import com.aragabz.androidtemplate.core.ui.util.DefaultTestDevices
-import com.aragabz.androidtemplate.core.ui.util.captureAppScreenshot
+import com.aragabz.androidtemplate.core.screenshottesting.TestDevices
+import com.aragabz.androidtemplate.core.screenshottesting.captureAppScreenshot
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,7 +15,7 @@ import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [33], qualifiers = "w360dp-h640dp-xhdpi")
+@Config(sdk = [33], qualifiers = TestDevices.PHONE)
 class AppButtonScreenshotTest {
     @get:Rule
     val composeTestRule = createComposeRule()
@@ -48,7 +47,6 @@ class AppButtonScreenshotTest {
         captureAppScreenshot(
             composeTestRule = composeTestRule,
             name = "AppButton_Secondary",
-            variant = AppButtonVariant.SECONDARY,
             darkTheme = false,
         ) {
             AppButton(text = "Secondary Button", onClick = {}, variant = AppButtonVariant.SECONDARY)
@@ -60,7 +58,6 @@ class AppButtonScreenshotTest {
         captureAppScreenshot(
             composeTestRule = composeTestRule,
             name = "AppButton_Destructive",
-            variant = AppButtonVariant.DESTRUCTIVE,
             darkTheme = false,
         ) {
             AppButton(text = "Destructive Button", onClick = {}, variant = AppButtonVariant.DESTRUCTIVE)
@@ -68,12 +65,11 @@ class AppButtonScreenshotTest {
     }
 
     @Test
-    @Config(qualifiers = "w1280dp-h800dp-xhdpi")
+    @Config(qualifiers = TestDevices.TABLET)
     fun primaryButton_tablet() {
         captureAppScreenshot(
             composeTestRule = composeTestRule,
             name = "AppButton_Primary_Tablet",
-            device = DefaultTestDevices.Tablet,
         ) {
             AppButton(text = "Primary Button Tablet", onClick = {})
         }
@@ -89,26 +85,4 @@ class AppButtonScreenshotTest {
             AppButton(text = "زر أساسي", onClick = {})
         }
     }
-}
-
-/**
- * Extension for cleaner test calls.
- */
-private fun captureAppScreenshot(
-    composeTestRule: androidx.compose.ui.test.junit4.ComposeContentTestRule,
-    name: String,
-    device: DefaultTestDevices = DefaultTestDevices.Phone,
-    locale: Locale = Locale.ENGLISH,
-    darkTheme: Boolean = false,
-    variant: AppButtonVariant = AppButtonVariant.PRIMARY,
-    content: @Composable () -> Unit,
-) {
-    captureAppScreenshot(
-        composeTestRule = composeTestRule,
-        name = name,
-        device = device,
-        locale = locale,
-        darkTheme = darkTheme,
-        content = content,
-    )
 }

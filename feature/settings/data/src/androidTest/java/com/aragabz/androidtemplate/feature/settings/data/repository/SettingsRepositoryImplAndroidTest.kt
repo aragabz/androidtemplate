@@ -3,8 +3,8 @@ package com.aragabz.androidtemplate.feature.settings.data.repository
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.aragabz.androidtemplate.core.common.result.AppResult
-import com.aragabz.androidtemplate.core.datastore.SecureSessionStorageImpl
 import com.aragabz.androidtemplate.core.datastore.UserPreferencesRepositoryImpl
+import com.aragabz.androidtemplate.core.datastore.model.AppTheme
 import com.aragabz.androidtemplate.feature.settings.domain.model.ThemePreference
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
@@ -24,8 +24,8 @@ class SettingsRepositoryImplAndroidTest {
     fun setUp() =
         runBlocking {
             val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-            preferencesRepository = UserPreferencesRepositoryImpl(context, SecureSessionStorageImpl(context))
-            preferencesRepository.clearSession()
+            preferencesRepository = UserPreferencesRepositoryImpl(context)
+            preferencesRepository.updateTheme(AppTheme.SYSTEM)
             preferencesRepository.updateLanguage("en")
             repository = SettingsRepositoryImpl(preferencesRepository)
         }

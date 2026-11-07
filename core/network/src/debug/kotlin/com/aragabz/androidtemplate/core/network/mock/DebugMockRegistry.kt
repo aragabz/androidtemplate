@@ -18,15 +18,7 @@ object DebugMockRegistry {
      */
     private val mockedPaths =
         setOf(
-            // Auth endpoints
-            "/login",
-            "/register",
-            "/logout",
-            // User endpoints
-            "/user/profile",
-            // Todos endpoint
-            "/todos",
-            // Users endpoint
+            // Sample endpoint; add a path here and its response in MockInterceptor.
             "/users",
         )
 

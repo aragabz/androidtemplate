@@ -43,6 +43,9 @@ internal fun Project.configureKotlinAndroid(commonExtension: CommonExtension) {
             xmlReport = true
             sarifReport = true
             checkDependencies = true
+            // Dependency updates are Dependabot's job (.github/dependabot.yml); these checks change
+            // daily with new releases and need network, so they don't belong in a reproducible gate.
+            disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
         }
     }
 

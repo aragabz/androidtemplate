@@ -2,7 +2,6 @@ package com.aragabz.androidtemplate.core.ui.text
 
 import com.aragabz.androidtemplate.core.common.result.AppError
 import com.aragabz.androidtemplate.core.common.result.AppResult
-import com.aragabz.androidtemplate.core.common.result.AuthErrorReason
 import com.aragabz.androidtemplate.core.ui.R
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -39,25 +38,6 @@ fun Throwable.toUiText(): UiText =
             field?.let {
                 UiText.StringResource(R.string.error_validation_field, it)
             } ?: UiText.StringResource(R.string.error_validation)
-        }
-
-        is AppError.AuthError -> {
-            when (reason) {
-                AuthErrorReason.INVALID_CREDENTIALS ->
-                    UiText.StringResource(R.string.error_auth_invalid_credentials)
-
-                AuthErrorReason.TOKEN_EXPIRED ->
-                    UiText.StringResource(R.string.error_auth_token_expired)
-
-                AuthErrorReason.SESSION_EXPIRED ->
-                    UiText.StringResource(R.string.error_auth_session_expired)
-
-                AuthErrorReason.UNAUTHORIZED ->
-                    UiText.StringResource(R.string.error_auth_unauthorized)
-
-                AuthErrorReason.UNKNOWN ->
-                    UiText.StringResource(R.string.error_auth_unknown)
-            }
         }
 
         is AppError.ParsingError -> UiText.StringResource(R.string.error_parsing)

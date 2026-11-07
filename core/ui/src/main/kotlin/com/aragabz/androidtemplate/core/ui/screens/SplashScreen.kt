@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -87,7 +88,7 @@ fun SplashScreen(modifier: Modifier = Modifier) {
                     Modifier
                         .size(96.dp)
                         .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primaryContainer)
+                        .background(MaterialTheme.colorScheme.onPrimary)
                         .scale(logoScale.value)
                         .alpha(logoAlpha.value),
                 contentAlignment = Alignment.Center,
@@ -96,6 +97,7 @@ fun SplashScreen(modifier: Modifier = Modifier) {
                     painter = painterResource(R.drawable.ic_splash_logo),
                     contentDescription = null,
                     modifier = Modifier.size(64.dp),
+                    colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
                 )
             }
 

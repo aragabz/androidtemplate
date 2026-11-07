@@ -15,13 +15,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.rememberNavController
 import com.aragabz.androidtemplate.core.designsystem.theme.AppTheme
 import com.aragabz.androidtemplate.navigation.AppNavGraph
-import com.aragabz.androidtemplate.navigation.navigateToSignIn
 import dagger.hilt.android.AndroidEntryPoint
 import com.aragabz.androidtemplate.core.datastore.model.AppTheme as ThemePreference
 
 /**
  * Main activity — single activity architecture.
- * App state (start destination, theme) comes from [MainViewModel]; the native splash stays up until it is ready.
+ * App state (theme) comes from [MainViewModel]; the native splash stays up until it is ready.
  */
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -53,20 +52,7 @@ class MainActivity : AppCompatActivity() {
                     }
 
                 AppTheme(darkTheme = darkTheme) {
-                    val navController = rememberNavController()
-
-                    LaunchedEffect(state.isSignInRequired) {
-                        if (state.isSignInRequired) {
-                            navController.navigateToSignIn()
-                            viewModel.onSignInShown()
-                        }
-                    }
-
-                    AppNavGraph(
-                        navController = navController,
-                        startDestination = state.startDestination,
-                        onSignOut = viewModel::signOut,
-                    )
+                    AppNavGraph(navController = rememberNavController())
                 }
             }
         }

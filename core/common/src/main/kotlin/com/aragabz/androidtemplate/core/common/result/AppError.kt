@@ -60,17 +60,6 @@ sealed class AppError : Throwable() {
     }
 
     /**
-     * Authentication error (invalid credentials, token expired).
-     */
-    data class AuthError(
-        override val message: String,
-        val reason: AuthErrorReason = AuthErrorReason.UNKNOWN,
-    ) : AppError() {
-        override val category: ErrorCategory = ErrorCategory.AUTH
-        override val severity: ErrorSeverity = ErrorSeverity.WARNING
-    }
-
-    /**
      * Timeout error (operation took too long).
      */
     data class TimeoutError(
@@ -103,15 +92,4 @@ sealed class AppError : Throwable() {
         override val severity: ErrorSeverity = ErrorSeverity.ERROR
         override val message: String = cause.message ?: "Unknown error occurred"
     }
-}
-
-/**
- * Specific authentication error reasons.
- */
-enum class AuthErrorReason {
-    INVALID_CREDENTIALS,
-    TOKEN_EXPIRED,
-    SESSION_EXPIRED,
-    UNAUTHORIZED,
-    UNKNOWN,
 }

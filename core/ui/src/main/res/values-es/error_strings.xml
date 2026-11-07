@@ -22,13 +22,6 @@
     <string name="error_validation">Entrada no válida. Revisa los datos.</string>
     <string name="error_validation_field">%1$s no es válido.</string>
 
-    <!-- Authentication Errors -->
-    <string name="error_auth_invalid_credentials">Usuario o contraseña incorrectos.</string>
-    <string name="error_auth_token_expired">La sesión ha caducado. Inicia sesión de nuevo.</string>
-    <string name="error_auth_session_expired">Tu sesión ha caducado. Inicia sesión de nuevo.</string>
-    <string name="error_auth_unauthorized">No tienes permiso para realizar esta acción.</string>
-    <string name="error_auth_unknown">Error de autenticación. Inténtalo de nuevo.</string>
-
     <!-- Parsing Errors -->
     <string name="error_parsing">No se pudo procesar la respuesta del servidor.</string>
 

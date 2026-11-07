@@ -2,7 +2,7 @@ package com.aragabz.androidtemplate.core.datastore
 
 /**
  * Persists when cached data was last refreshed, so repositories can decide whether a cache is stale.
- * Each feature picks its own [key] (e.g. "todos_<userId>").
+ * Each feature picks its own [key] (e.g. "articles_<userId>").
  */
 interface CachePolicyStore {
     /** Records that the cache identified by [key] was refreshed now. */

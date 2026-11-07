@@ -6,19 +6,19 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import org.junit.Rule
 import org.junit.Test
-import com.aragabz.androidtemplate.feature.auth.ui.R as AuthR
+import com.aragabz.androidtemplate.feature.home.R as HomeR
 
 class MainActivityUiTest {
     @get:Rule
     val composeTestRule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun launch_signedOut_showsSignIn() {
-        val signInTitle = composeTestRule.activity.getString(AuthR.string.auth_title_sign_in)
+    fun launch_showsHomeGallery() {
+        val firstDemo = composeTestRule.activity.getString(HomeR.string.demo_onboarding_title)
         composeTestRule.waitUntil(timeoutMillis = 5_000) {
-            composeTestRule.onAllNodesWithText(signInTitle).fetchSemanticsNodes().isNotEmpty()
+            composeTestRule.onAllNodesWithText(firstDemo).fetchSemanticsNodes().isNotEmpty()
         }
 
-        composeTestRule.onNodeWithText(signInTitle).assertIsDisplayed()
+        composeTestRule.onNodeWithText(firstDemo).assertIsDisplayed()
     }
 }

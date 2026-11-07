@@ -36,10 +36,8 @@ class AndroidScreenshotTestConventionPlugin : Plugin<Project> {
             }
 
             dependencies {
-                add("testImplementation", libs.findLibrary("roborazzi").get())
-                add("testImplementation", libs.findLibrary("roborazzi-compose").get())
-                add("testImplementation", libs.findLibrary("robolectric").get())
-                add("testImplementation", libs.findLibrary("androidx-compose-ui-test-junit4").get())
+                // Brings Roborazzi, Robolectric, the Compose test rule and captureAppScreenshot.
+                add("testImplementation", project(":core:screenshottesting"))
                 add("debugImplementation", libs.findLibrary("androidx-compose-ui-test-manifest").get())
             }
         }

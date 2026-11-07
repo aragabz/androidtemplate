@@ -39,7 +39,7 @@ interface FeatureFlagManager {
 
 /**
  * A toggleable feature. Each feature module declares its own flags, e.g.
- * `enum class TodosFlag(override val key: String, override val defaultValue: Boolean) : Feature`.
+ * `enum class SearchFlag(override val key: String, override val defaultValue: Boolean) : Feature`.
  * Keys must be unique across the app; they are the persisted override keys.
  */
 interface Feature {

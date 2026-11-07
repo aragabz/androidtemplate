@@ -8,7 +8,6 @@ enum class ErrorCategory {
     HTTP,
     DATABASE,
     VALIDATION,
-    AUTH,
     TIMEOUT,
     PARSING,
     UNKNOWN,

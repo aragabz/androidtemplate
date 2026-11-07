@@ -471,16 +471,108 @@ else
     echo "● Modules already registered in settings.gradle.kts"
 fi
 
-# --- 7. Summary -------------------------------------------------------------
+# --- 7. App database ---------------------------------------------------------
+# The single Room AppDatabase lives in :app. Room can't build a database without entities, so the
+# template ships none: the first feature creates it (version 1, no migrations yet).
+APP_DB_DIR="app/src/main/java/com/aragabz/androidtemplate/database"
+DB_CREATED=0
+if [ ! -f "$APP_DB_DIR/AppDatabase.kt" ]; then
+    mkdir -p "$APP_DB_DIR"
+    cat <<EOF > "$APP_DB_DIR/AppDatabase.kt"
+package com.aragabz.androidtemplate.database
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+import $PACKAGE_BASE.data.local.dao.${FEATURE_NAME}Dao
+import $PACKAGE_BASE.data.local.entity.${FEATURE_NAME}Entity
+
+/**
+ * Main application database. Lives in :app so features never depend on each other.
+ */
+@Database(
+    entities = [
+        ${FEATURE_NAME}Entity::class,
+    ],
+    version = DatabaseMigrations.CURRENT_VERSION,
+    exportSchema = true,
+)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun ${MODULE_NAME}Dao(): ${FEATURE_NAME}Dao
+
+    companion object {
+        const val DATABASE_NAME = "androidtemplate_database"
+    }
+}
+EOF
+    cat <<EOF > "$APP_DB_DIR/DatabaseMigrations.kt"
+package com.aragabz.androidtemplate.database
+
+import androidx.room.migration.Migration
+
+/**
+ * Migrations of [AppDatabase]. Bump [CURRENT_VERSION] and add the new migration to [ALL] together.
+ */
+object DatabaseMigrations {
+    const val CURRENT_VERSION = 1
+
+    val ALL = emptyArray<Migration>()
+}
+EOF
+    cat <<EOF > "$APP_DB_DIR/DatabaseModule.kt"
+package com.aragabz.androidtemplate.database
+
+import android.content.Context
+import androidx.room.Room
+import com.aragabz.androidtemplate.BuildConfig
+import $PACKAGE_BASE.data.local.dao.${FEATURE_NAME}Dao
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object DatabaseModule {
+    @Provides
+    @Singleton
+    fun provideAppDatabase(
+        @ApplicationContext context: Context,
+    ): AppDatabase =
+        Room
+            .databaseBuilder(context, AppDatabase::class.java, AppDatabase.DATABASE_NAME)
+            .addMigrations(*DatabaseMigrations.ALL)
+            .apply {
+                // Release builds must never wipe user data: a missing migration fails loudly instead.
+                if (BuildConfig.DEBUG) fallbackToDestructiveMigration(dropAllTables = true)
+            }.build()
+
+    @Provides
+    fun provide${FEATURE_NAME}Dao(db: AppDatabase): ${FEATURE_NAME}Dao = db.${MODULE_NAME}Dao()
+}
+EOF
+    # :app needs the Room convention plugin (KSP, compiler, schema export) and the shared BaseDao.
+    perl -0pi -e 's/(    id\("androidtemplate\.android\.hilt"\)\n)/$1    id("androidtemplate.android.room")\n/' app/build.gradle.kts
+    perl -0pi -e 's/(    implementation\(project\(":core:datastore"\)\)\n)/    implementation(project(":core:database"))\n$1/' app/build.gradle.kts
+    DB_CREATED=1
+    echo "● Created AppDatabase (version 1) in :app with ${FEATURE_NAME}Entity"
+fi
+
+# --- 8. Summary -------------------------------------------------------------
 cat <<EOM
 
 ✅ $FEATURE_NAME feature scaffolded at: $BASE_PATH
 Modules: :feature:$MODULE_NAME:domain | :feature:$MODULE_NAME:data | :feature:$MODULE_NAME:ui
 
 Manual wiring still required (all in :app):
-  1. database/AppDatabase.kt: add ${FEATURE_NAME}Entity::class to entities and declare
+EOM
+
+if [ "$DB_CREATED" -eq 0 ]; then
+    cat <<EOM
+  - database/AppDatabase.kt: add ${FEATURE_NAME}Entity::class to entities and declare
        abstract fun ${MODULE_NAME}Dao(): ${FEATURE_NAME}Dao
-  2. database/DatabaseMigrations.kt: bump CURRENT_VERSION, add this migration and list it in ALL:
+  - database/DatabaseMigrations.kt: bump CURRENT_VERSION, add this migration and list it in ALL:
        val MIGRATION_<old>_<new> =
            object : Migration(<old>, <new>) {
                override fun migrate(database: SupportSQLiteDatabase) {
@@ -489,12 +581,16 @@ Manual wiring still required (all in :app):
                    )
                }
            }
-  3. database/DatabaseModule.kt: add
+  - database/DatabaseModule.kt: add
        @Provides
        fun provide${FEATURE_NAME}Dao(db: AppDatabase): ${FEATURE_NAME}Dao = db.${MODULE_NAME}Dao()
-  4. build.gradle.kts: add implementation(project(":feature:$MODULE_NAME:ui")) and
+EOM
+fi
+
+cat <<EOM
+  - build.gradle.kts: add implementation(project(":feature:$MODULE_NAME:ui")) and
      implementation(project(":feature:$MODULE_NAME:data")).
-  5. navigation/AppNavGraph.kt: call ${MODULE_NAME}Screen() and open it with navController.navigateTo${FEATURE_NAME}(),
+  - navigation/AppNavGraph.kt: call ${MODULE_NAME}Screen() and open it with navController.navigateTo${FEATURE_NAME}(),
      or show ${FEATURE_NAME}Screen() from a new MainTab in navigation/MainScreen.kt.
 
 Then build once to export the new schema to app/schemas, and run
