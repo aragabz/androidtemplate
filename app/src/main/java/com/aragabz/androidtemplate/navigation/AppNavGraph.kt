@@ -10,7 +10,7 @@ import com.aragabz.androidtemplate.feature.settings.ui.presentation.navigation.s
 
 /**
  * App navigation graph: starts at the Home tab and composes each feature's graph. Tabs and the screens
- * they open share this one back stack; [MainScreen] shows the bottom bar on the tab destinations.
+ * they open share this one back stack; [MainScreen] shows the tabs' bar or rail on the tab destinations.
  */
 @Composable
 fun AppNavGraph(

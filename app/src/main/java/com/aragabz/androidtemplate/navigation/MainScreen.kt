@@ -1,25 +1,25 @@
 package com.aragabz.androidtemplate.navigation
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.WindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -33,7 +33,7 @@ import com.aragabz.androidtemplate.feature.home.presentation.navigation.HomeRout
 import com.aragabz.androidtemplate.feature.settings.ui.presentation.navigation.SettingsRoute
 
 /**
- * Tabs of the bottom navigation bar, each a feature's top-level route.
+ * Tabs of the app's navigation (bar or rail), each a feature's top-level route.
  */
 enum class MainTab(
     val route: Any,
@@ -46,25 +46,26 @@ enum class MainTab(
 }
 
 /**
- * App shell: the [AppNavGraph], with a bottom navigation bar while a tab's destination is showing.
- * Screens a tab opens are full screen, without the bar.
+ * App shell: the [AppNavGraph], with the tabs' navigation while a tab's destination is showing. The
+ * navigation adapts to the window: a bottom bar on phones, a navigation rail on tablets, foldables and
+ * landscape. Screens a tab opens are full screen, without it.
  */
 @Composable
 fun MainScreen(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
 ) {
-    MainShell(navController = navController, modifier = modifier) { contentModifier ->
-        AppNavGraph(navController = navController, modifier = contentModifier)
+    MainShell(navController = navController, modifier = modifier) {
+        AppNavGraph(navController = navController)
     }
 }
 
-/** Connects the bar to [navController]; [content] hosts its NavHost. */
+/** Connects the tabs' navigation to [navController]; [content] hosts its NavHost. */
 @Composable
 internal fun MainShell(
     navController: NavHostController,
     modifier: Modifier = Modifier,
-    content: @Composable (Modifier) -> Unit,
+    content: @Composable () -> Unit,
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentTab =
@@ -81,9 +82,9 @@ internal fun MainShell(
 }
 
 /**
- * Opens [tab] the way a bottom bar should: one entry per tab above the start destination, so back from
- * any tab returns to Home before leaving the app, and each tab's back stack and state are saved and
- * restored when switching.
+ * Opens [tab] the way top-level navigation should: one entry per tab above the start destination, so
+ * back from any tab returns to Home before leaving the app, and each tab's back stack and state are saved
+ * and restored when switching.
  */
 internal fun NavController.navigateToTab(tab: MainTab) {
     navigate(tab.route) {
@@ -94,51 +95,62 @@ internal fun NavController.navigateToTab(tab: MainTab) {
 }
 
 /**
- * @param selectedTab the tab showing, or null on a screen a tab opened: the bar is hidden then.
- * @param content the screens, given the modifier that keeps them clear of the bar.
+ * The navigation to show: none on a screen a tab opened ([selectedTab] null), otherwise the one Material
+ * recommends for the window (bar when compact, rail when medium or expanded).
+ */
+internal fun navigationSuiteTypeFor(
+    selectedTab: MainTab?,
+    adaptiveInfo: WindowAdaptiveInfo,
+): NavigationSuiteType =
+    if (selectedTab == null) {
+        NavigationSuiteType.None
+    } else {
+        NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(adaptiveInfo)
+    }
+
+/**
+ * @param selectedTab the tab showing, or null on a screen a tab opened: the navigation is hidden then.
+ * @param content the screens. The scaffold consumes the insets on the navigation's side, so screens that
+ * pad the system bars (`safeDrawingPadding()`) only pad what is left.
  */
 @Composable
 internal fun MainScreenContent(
     selectedTab: MainTab?,
     onTabSelected: (MainTab) -> Unit,
     modifier: Modifier = Modifier,
-    content: @Composable (Modifier) -> Unit,
+    adaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2(),
+    content: @Composable () -> Unit,
 ) {
-    Scaffold(
-        modifier = modifier,
-        // Screens handle their own system-bar insets, so screens a tab opens can draw edge to edge.
-        contentWindowInsets = WindowInsets(0),
-        bottomBar = {
-            if (selectedTab != null) {
-                NavigationBar {
-                    MainTab.entries.forEach { tab ->
-                        val selected = selectedTab == tab
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = { onTabSelected(tab) },
-                            icon = {
-                                Icon(
-                                    imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                    contentDescription = null,
-                                )
-                            },
-                            label = { Text(stringResource(id = tab.labelRes)) },
+    NavigationSuiteScaffold(
+        navigationSuiteItems = {
+            MainTab.entries.forEach { tab ->
+                val selected = selectedTab == tab
+                item(
+                    selected = selected,
+                    onClick = { onTabSelected(tab) },
+                    icon = {
+                        Icon(
+                            imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                            contentDescription = null,
                         )
-                    }
-                }
+                    },
+                    label = { Text(stringResource(id = tab.labelRes)) },
+                )
             }
         },
-    ) { paddingValues ->
-        content(Modifier.padding(paddingValues).consumeWindowInsets(paddingValues))
-    }
+        modifier = modifier,
+        layoutType = navigationSuiteTypeFor(selectedTab, adaptiveInfo),
+        content = content,
+    )
 }
 
 @PreviewLightDark
+@PreviewScreenSizes
 @Composable
 private fun MainScreenContentPreview() {
     AppTheme {
-        MainScreenContent(selectedTab = MainTab.Home, onTabSelected = {}) { contentModifier ->
-            Text(text = stringResource(id = MainTab.Home.labelRes), modifier = contentModifier)
+        MainScreenContent(selectedTab = MainTab.Home, onTabSelected = {}) {
+            Text(text = stringResource(id = MainTab.Home.labelRes))
         }
     }
 }

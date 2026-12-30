@@ -53,8 +53,8 @@ class MainShellTest {
         composeTestRule.setContent {
             AppTheme {
                 navController = rememberNavController()
-                MainShell(navController = navController) { contentModifier ->
-                    NavHost(navController, startDestination = HomeRoute, modifier = contentModifier) {
+                MainShell(navController = navController) {
+                    NavHost(navController, startDestination = HomeRoute) {
                         composable<HomeRoute> {
                             var taps by rememberSaveable { mutableIntStateOf(0) }
                             Column {

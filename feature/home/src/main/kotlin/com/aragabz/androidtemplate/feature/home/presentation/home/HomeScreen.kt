@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -35,11 +35,11 @@ private val IconTileSize = 40.dp
 
 /**
  * Home tab: a gallery of screen patterns. Each entry opens a demo through [onOpenDemo]. It has no app bar,
- * so it keeps clear of the status bar itself; the app's bottom bar pads the bottom.
+ * so it keeps clear of the system bars itself; the side the app's bar or rail covers is already consumed.
  */
 @Composable
 fun HomeScreen(onOpenDemo: (ScreenDemo) -> Unit) {
-    HomeScreenContent(onOpenDemo = onOpenDemo, modifier = Modifier.statusBarsPadding())
+    HomeScreenContent(onOpenDemo = onOpenDemo, modifier = Modifier.safeDrawingPadding())
 }
 
 @Composable
