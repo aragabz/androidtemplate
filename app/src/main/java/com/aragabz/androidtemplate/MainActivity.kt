@@ -9,9 +9,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.compose.rememberNavController
 import com.aragabz.androidtemplate.core.designsystem.theme.AppTheme
-import com.aragabz.androidtemplate.navigation.AppNavGraph
+import com.aragabz.androidtemplate.navigation.MainScreen
 import dagger.hilt.android.AndroidEntryPoint
 import com.aragabz.androidtemplate.core.datastore.model.AppTheme as ThemePreference
 
@@ -42,7 +41,7 @@ class MainActivity : AppCompatActivity() {
                     }
 
                 AppTheme(darkTheme = darkTheme) {
-                    AppNavGraph(navController = rememberNavController())
+                    MainScreen()
                 }
             }
         }

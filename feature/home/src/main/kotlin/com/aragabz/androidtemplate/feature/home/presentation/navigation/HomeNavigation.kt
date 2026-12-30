@@ -23,7 +23,12 @@ import com.aragabz.androidtemplate.feature.home.presentation.demos.OverlaysDemoS
 import com.aragabz.androidtemplate.feature.home.presentation.demos.ScreenDemo
 import com.aragabz.androidtemplate.feature.home.presentation.demos.SearchListDemoScreen
 import com.aragabz.androidtemplate.feature.home.presentation.demos.TabsDemoScreen
+import com.aragabz.androidtemplate.feature.home.presentation.home.HomeScreen
 import kotlinx.serialization.Serializable
+
+/** The Home tab: the gallery of screen patterns. */
+@Serializable
+data object HomeRoute
 
 /** One of the Home tab's gallery demos. */
 @Serializable
@@ -32,9 +37,14 @@ data class ScreenDemoRoute(
 )
 
 /**
- * Registers the gallery demos. The home tab itself is hosted by the app's bottom-nav shell.
+ * Registers the Home tab ([HomeRoute]) and its gallery demos. The app's shell shows its bottom bar on
+ * [HomeRoute] and navigates to it as a tab.
  */
 fun NavGraphBuilder.homeGraph(navController: NavController) {
+    composable<HomeRoute> {
+        HomeScreen(onOpenDemo = navController::navigateToScreenDemo)
+    }
+
     composable<ScreenDemoRoute> { entry ->
         ScreenDemoContent(
             demo = entry.toRoute<ScreenDemoRoute>().demo,
@@ -43,7 +53,7 @@ fun NavGraphBuilder.homeGraph(navController: NavController) {
     }
 }
 
-/** Opens a gallery demo above the shell. */
+/** Opens a gallery demo, full screen without the bottom bar. */
 fun NavController.navigateToScreenDemo(demo: ScreenDemo) {
     navigate(ScreenDemoRoute(demo))
 }

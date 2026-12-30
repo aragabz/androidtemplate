@@ -591,7 +591,8 @@ cat <<EOM
   - build.gradle.kts: add implementation(project(":feature:$MODULE_NAME:ui")) and
      implementation(project(":feature:$MODULE_NAME:data")).
   - navigation/AppNavGraph.kt: call ${MODULE_NAME}Screen() and open it with navController.navigateTo${FEATURE_NAME}(),
-     or show ${FEATURE_NAME}Screen() from a new MainTab in navigation/MainScreen.kt.
+     or make it a tab: add a MainTab entry with ${FEATURE_NAME}Route in navigation/MainScreen.kt (and a label
+     string), and pad ${FEATURE_NAME}Screen with statusBarsPadding() if it has no app bar.
 
 Then build once to export the new schema to app/schemas, and run
   ./gradlew :feature:$MODULE_NAME:domain:test :feature:$MODULE_NAME:data:testDebugUnitTest :feature:$MODULE_NAME:ui:testDebugUnitTest assembleDebug
