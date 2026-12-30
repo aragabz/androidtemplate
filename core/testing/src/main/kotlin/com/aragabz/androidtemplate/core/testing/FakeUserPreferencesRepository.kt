@@ -19,8 +19,4 @@ class FakeUserPreferencesRepository(
     override suspend fun updateTheme(theme: AppTheme) {
         preferences.value = preferences.value.copy(theme = theme)
     }
-
-    override suspend fun updateLanguage(language: String) {
-        preferences.value = preferences.value.copy(language = language)
-    }
 }

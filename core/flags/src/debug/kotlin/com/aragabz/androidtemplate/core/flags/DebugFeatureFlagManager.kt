@@ -7,7 +7,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Debug implementation of [FeatureFlagManager].
+ * Debug implementation of [FeatureFlagManager] (debug builds only; release uses DefaultFeatureFlagManager).
  *
  * Uses [FeatureFlagStore] to persist feature flag overrides.
  * Overrides take precedence over default values, allowing runtime feature toggling

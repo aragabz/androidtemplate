@@ -82,7 +82,6 @@ graph LR
   :core:database --> :core:common
   :core:sync --> :core:common
   :core:sync --> :core:domain
-  :core:sync --> :core:datastore
   :core:crash --> :core:common
   :feature:settings:ui --> :core:ui
   :feature:settings:ui --> :feature:settings:domain

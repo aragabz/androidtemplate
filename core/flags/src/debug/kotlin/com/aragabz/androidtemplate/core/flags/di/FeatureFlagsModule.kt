@@ -10,7 +10,8 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 
 /**
- * Hilt module providing feature flag dependencies.
+ * Debug builds: flags honor the overrides stored in [FeatureFlagStore], for a debug menu or developer settings.
+ * Release builds bind a defaults-only manager instead (src/release).
  */
 @Module
 @InstallIn(SingletonComponent::class)

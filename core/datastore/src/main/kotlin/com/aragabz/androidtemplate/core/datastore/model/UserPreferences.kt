@@ -1,11 +1,10 @@
 package com.aragabz.androidtemplate.core.datastore.model
 
 /**
- * User preference data class.
+ * User preference data class. The language is not stored here: the per-app locale (Android/AppCompat) owns it.
  */
 data class UserPreferences(
     val theme: AppTheme = AppTheme.SYSTEM,
-    val language: String = "en",
 )
 
 /**

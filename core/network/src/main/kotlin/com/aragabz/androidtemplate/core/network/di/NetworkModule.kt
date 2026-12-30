@@ -2,7 +2,6 @@ package com.aragabz.androidtemplate.core.network.di
 
 import com.aragabz.androidtemplate.core.network.BuildConfig
 import com.aragabz.androidtemplate.core.network.adapter.ApiResultCallAdapterFactory
-import com.aragabz.androidtemplate.core.network.interceptor.CachePolicyInterceptor
 import com.aragabz.androidtemplate.core.network.interceptor.RetryInterceptor
 import com.aragabz.androidtemplate.core.network.mock.MockInterceptor
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
@@ -40,17 +39,16 @@ object NetworkModule {
     fun provideOkHttpClient(
         mockInterceptor: MockInterceptor,
         retryInterceptor: RetryInterceptor,
-        cachePolicyInterceptor: CachePolicyInterceptor,
     ): OkHttpClient =
         OkHttpClient
             .Builder()
             .connectTimeout(NETWORK_TIMEOUT, TimeUnit.SECONDS)
             .readTimeout(NETWORK_TIMEOUT, TimeUnit.SECONDS)
             .writeTimeout(NETWORK_TIMEOUT, TimeUnit.SECONDS)
-            // Order: mock -> retry -> cache policy -> logging
+            // Order: mock -> retry -> logging. There is no HTTP cache: to add one, set .cache(Cache(dir, size)) and
+            // let the server's Cache-Control headers decide what is stored; never overwrite them on responses.
             .addInterceptor(mockInterceptor)
             .addInterceptor(retryInterceptor)
-            .addInterceptor(cachePolicyInterceptor)
             .addInterceptor(
                 HttpLoggingInterceptor().apply {
                     level =

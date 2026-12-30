@@ -19,18 +19,15 @@ class UserPreferencesRepositoryImplAndroidTest {
         runBlocking {
             repository = UserPreferencesRepositoryImpl(context = ApplicationProvider.getApplicationContext())
             repository.updateTheme(AppTheme.SYSTEM)
-            repository.updateLanguage("en")
         }
 
     @Test
     fun persistsUpdatedPreferences() =
         runBlocking {
             repository.updateTheme(AppTheme.DARK)
-            repository.updateLanguage("ar")
 
             val preferences = repository.userPreferences.first()
 
             assertEquals(AppTheme.DARK, preferences.theme)
-            assertEquals("ar", preferences.language)
         }
 }

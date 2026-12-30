@@ -17,9 +17,4 @@ interface UserPreferencesRepository {
      * Update the app theme.
      */
     suspend fun updateTheme(theme: AppTheme)
-
-    /**
-     * Update language preference.
-     */
-    suspend fun updateLanguage(language: String)
 }

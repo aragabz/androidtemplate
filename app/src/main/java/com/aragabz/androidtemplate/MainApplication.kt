@@ -10,8 +10,6 @@ import com.aragabz.androidtemplate.core.analytics.AnalyticsTracker
 import com.aragabz.androidtemplate.core.analytics.PerformanceMonitor
 import com.aragabz.androidtemplate.core.crash.CrashReporter
 import com.aragabz.androidtemplate.core.crash.CrashReportingTree
-import com.aragabz.androidtemplate.core.sync.Sync
-import com.aragabz.androidtemplate.core.sync.manager.SyncManager
 import dagger.hilt.android.HiltAndroidApp
 import timber.log.Timber
 import javax.inject.Inject
@@ -25,9 +23,6 @@ class MainApplication :
     Configuration.Provider {
     @Inject
     lateinit var workerFactory: HiltWorkerFactory
-
-    @Inject
-    lateinit var syncManager: SyncManager
 
     @Inject
     lateinit var analyticsTracker: AnalyticsTracker
@@ -54,8 +49,8 @@ class MainApplication :
 
         performanceMonitor.startTrace("app_startup")
 
-        // Initialize background synchronization
-        Sync.initialize(syncManager)
+        // Background sync is not scheduled: SyncWorker has no work yet. Once a feature gives it some,
+        // inject SyncManager and call Sync.initialize(syncManager) here.
 
         val startupDuration = SystemClock.elapsedRealtime() - startupStart
         performanceMonitor.recordMetric("app_startup_duration", startupDuration)

@@ -27,26 +27,18 @@ class UserPreferencesRepositoryImpl
     ) : UserPreferencesRepository {
         private object PreferencesKeys {
             val THEME = stringPreferencesKey("theme")
-            val LANGUAGE = stringPreferencesKey("language")
         }
 
         override val userPreferences: Flow<UserPreferences> =
             context.dataStore.data.map { preferences ->
                 UserPreferences(
                     theme = AppTheme.fromStoredValue(preferences[PreferencesKeys.THEME]),
-                    language = preferences[PreferencesKeys.LANGUAGE] ?: "en",
                 )
             }
 
         override suspend fun updateTheme(theme: AppTheme) {
             context.dataStore.edit { preferences ->
                 preferences[PreferencesKeys.THEME] = theme.name
-            }
-        }
-
-        override suspend fun updateLanguage(language: String) {
-            context.dataStore.edit { preferences ->
-                preferences[PreferencesKeys.LANGUAGE] = language
             }
         }
     }

@@ -15,6 +15,8 @@ dependencies {
     implementation(project(":core:common"))
 
     implementation(libs.kotlinx.coroutines.android)
+    // Per-app language (AppCompatDelegate.setApplicationLocales), the language setting's only store.
+    implementation(libs.androidx.appcompat)
     implementation(libs.javax.inject)
 
     androidTestImplementation(libs.androidx.junit)

@@ -6,8 +6,6 @@ import com.aragabz.androidtemplate.core.datastore.model.UserPreferences
 import com.aragabz.androidtemplate.core.testing.FakeUserPreferencesRepository
 import com.aragabz.androidtemplate.core.testing.MainDispatcherRule
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -45,21 +43,5 @@ class MainViewModelTest {
             advanceUntilIdle()
 
             assertEquals(MainUiState.Ready(theme = AppTheme.LIGHT), viewModel.uiState.value)
-        }
-
-    @Test
-    fun `language changes skip the stored value`() =
-        runTest(testDispatcher) {
-            val viewModel = MainViewModel(userPreferencesRepository)
-            val languages = mutableListOf<String>()
-            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-                viewModel.languageChanges.collect { languages += it }
-            }
-            advanceUntilIdle()
-
-            preferences.value = preferences.value.copy(language = "es")
-            advanceUntilIdle()
-
-            assertEquals(listOf("es"), languages)
         }
 }

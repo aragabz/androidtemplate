@@ -12,8 +12,4 @@ interface CachePolicyStore {
     suspend fun readLastUpdated(key: String): Long?
 
     suspend fun clear(key: String)
-
-    suspend fun markCleanupRun(nowMillis: Long)
-
-    suspend fun readLastCleanupRun(): Long?
 }

@@ -35,20 +35,5 @@ class CachePolicyStoreImpl
             }
         }
 
-        override suspend fun markCleanupRun(nowMillis: Long) {
-            context.cachePolicyDataStore.edit { prefs ->
-                prefs[lastCleanupRunKey] = nowMillis
-            }
-        }
-
-        override suspend fun readLastCleanupRun(): Long? {
-            val prefs = context.cachePolicyDataStore.data.first()
-            return prefs[lastCleanupRunKey]
-        }
-
         private fun lastUpdatedKey(key: String) = longPreferencesKey("cache_last_updated_$key")
-
-        private companion object {
-            val lastCleanupRunKey = longPreferencesKey("cache_cleanup_last_run")
-        }
     }

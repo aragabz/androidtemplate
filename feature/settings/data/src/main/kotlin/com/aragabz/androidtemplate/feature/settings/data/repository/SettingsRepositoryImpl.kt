@@ -4,12 +4,13 @@ import com.aragabz.androidtemplate.core.common.error.runSuspendCatching
 import com.aragabz.androidtemplate.core.common.result.AppResult
 import com.aragabz.androidtemplate.core.datastore.UserPreferencesRepository
 import com.aragabz.androidtemplate.core.datastore.model.AppTheme
+import com.aragabz.androidtemplate.feature.settings.data.locale.AppLocaleStore
 import com.aragabz.androidtemplate.feature.settings.domain.model.SettingsPreferences
 import com.aragabz.androidtemplate.feature.settings.domain.model.ThemePreference
 import com.aragabz.androidtemplate.feature.settings.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -18,9 +19,10 @@ class SettingsRepositoryImpl
     @Inject
     constructor(
         private val userPreferencesRepository: UserPreferencesRepository,
+        private val appLocaleStore: AppLocaleStore,
     ) : SettingsRepository {
         override fun observeSettings(): Flow<SettingsPreferences> =
-            userPreferencesRepository.userPreferences.map { prefs ->
+            combine(userPreferencesRepository.userPreferences, appLocaleStore.language) { prefs, language ->
                 SettingsPreferences(
                     theme =
                         when (prefs.theme) {
@@ -28,7 +30,7 @@ class SettingsRepositoryImpl
                             AppTheme.LIGHT -> ThemePreference.LIGHT
                             AppTheme.DARK -> ThemePreference.DARK
                         },
-                    language = prefs.language,
+                    language = language,
                 )
             }
 
@@ -54,7 +56,7 @@ class SettingsRepositoryImpl
             flow {
                 emit(AppResult.Loading)
                 runSuspendCatching {
-                    userPreferencesRepository.updateLanguage(language)
+                    appLocaleStore.setLanguage(language)
                 }.onSuccess {
                     emit(AppResult.Success(Unit))
                 }.onFailure {
