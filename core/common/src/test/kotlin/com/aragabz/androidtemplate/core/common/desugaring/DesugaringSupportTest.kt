@@ -10,6 +10,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import java.util.stream.Collectors
 
 /**
@@ -37,7 +38,7 @@ class DesugaringSupportTest {
 
         assertNotNull(today)
         assertTrue(tomorrow.isAfter(today))
-        assertEquals(1, tomorrow.dayOfMonth - today.dayOfMonth)
+        assertEquals(1L, ChronoUnit.DAYS.between(today, tomorrow))
     }
 
     @Test
