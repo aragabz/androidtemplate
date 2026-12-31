@@ -3,7 +3,7 @@
 # - Group major upgrades (Kotlin/AGP/Compose BOM/Hilt/Room) in dedicated PRs.
 # - Keep weekly dependency rollups for patch and minor updates.
 # - Verify with CI + release candidate lanes before merge.
-agp = "9.4.1"
+agp = "9.5.3"
 kotlin = "2.4.20"
 ksp = "2.3.10"
 coreKtx = "1.19.0"
@@ -44,7 +44,7 @@ robolectric = "4.17"
 androidxBaselineProfile = "1.5.0"
 androidxMacroBenchmark = "1.5.0"
 uiAutomator = "2.4.0"
-androidLint = "32.4.1"
+androidLint = "32.5.3"
 dependency-analysis = "3.19.2"
 module-graph-assertion = "2.9.1"
 
